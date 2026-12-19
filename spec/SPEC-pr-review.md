@@ -1,5 +1,7 @@
 # Spec: pr-review — V1
 
+> Changed since: the reviewers are now files in `review-pr/reviewers/`, run by general-purpose subagents, so the agent-skills plugin is no longer needed. The text below is the original V1 plan.
+
 ## Objective
 
 Make `uiid:review-pr` and `uiid:triage-findings` usable in any repo. At work they run locally from a Claude session, and the owner may post the result as a PR comment in the shared format. Design-system's CI bot becomes one consumer of the same skill.
