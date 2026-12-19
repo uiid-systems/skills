@@ -78,7 +78,7 @@ Create one with:
 /uiid:create-profile
 ```
 
-It drafts the profile from `AGENTS.md`, `CLAUDE.md`, the repo's scripts and its CI, asks one round of questions for what they leave out (always the push allowlist, and the commit scopes unless a lint config names them), shows the draft and writes it only once you approve. Commit the file it writes. Run it again in a repo that has a profile to check it and repair what is missing or out of date.
+It drafts the profile from `AGENTS.md`, `CLAUDE.md`, the repo's scripts and its CI, asks one round of questions for what they leave out (always the push allowlist, and the commit scopes unless a lint config names them), shows the draft and writes it only once you approve. Commit the file it writes. Run it again in a repo that has a profile to check it and repair missing or malformed fields and references to scripts, files and paths that no longer exist.
 
 In a repo with no profile, `uiid:build-linear-project` runs the same skill first, and builds no ticket before you approve.
 

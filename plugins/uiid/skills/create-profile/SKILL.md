@@ -27,16 +27,16 @@ Every field not marked optional is required.
 
 Work at the root of the repo this session runs in. If it is not a git repo, say so and stop.
 
-If `.claude/uiid.yml` exists, do not draft a new one. Check it against the fields above and against the repo: a required field that is missing or of the wrong shape, a script a command names that no longer exists, a `read_first` file that is gone, an allowlist glob that matches nothing. If nothing is wrong, say so and stop. Otherwise list what you found and draft only those changes with the rules in step 2, leaving every other line and comment as it is. Then go on to step 3.
+If `.claude/uiid.yml` exists, do not draft a new one. Check it against the fields above and against the repo: a required field that is missing, any field of the wrong shape, a field not listed above (often a typo), a script a command names that no longer exists, a `read_first` file that is gone, a `push_allowlist` or `when` glob that matches no tracked file. If nothing is wrong, say so and stop. Otherwise list what you found and draft only those changes with the rules in step 2, leaving every other line and comment as it is. For a dead `push_allowlist` glob, propose only removing it: never add or widen a glob unless the owner picks it in step 3. Then go on to step 3.
 
 ## 2. Draft it from what the repo documents
 
-Read `AGENTS.md` and `CLAUDE.md` at the root, and the files they import or point to for commands. Read the repo's scripts: the manifest's script list, a `Makefile` or task file, and the commands its CI workflows run. Write each command exactly as the docs or scripts spell it, and never one they do not name.
+Read `AGENTS.md` and `CLAUDE.md` at the root, and the files they import or point to for commands. Read the repo's scripts: the manifest's script list, a `Makefile` or task file, and the commands its CI workflows run. Write each command exactly as the docs or scripts spell it, and never one they do not name. No command in `setup`, `checks` or `commands` may deploy, publish or need a secret, so read what a script does before you list it: a name that sounds like a fixer is not proof.
 
 - `base`: `git symbolic-ref --short refs/remotes/origin/HEAD`, without the `origin/` prefix.
 - `setup`: the install command the docs name, or the one the lockfile implies.
 - `read_first`: the docs the agent guidance tells a contributor to read.
-- `checks`: the commands the docs and CI treat as the bar (tests, lint, format check, typecheck). Never a command that deploys, publishes or needs a secret.
+- `checks`: the commands the docs and CI treat as the bar (tests, lint, format check, typecheck).
 - `commands`: the fixers and builds the docs or scripts name.
 - `commit.scopes` and `commit.body_max`: the commit lint config, if the repo has one.
 - `stack`: `gh-stack` only when the repo's docs use `gh stack`.
@@ -45,14 +45,14 @@ Read `AGENTS.md` and `CLAUDE.md` at the root, and the files they import or point
 
 Make one `AskUserQuestion` call, up to four questions, `multiSelect: true` on every one, each with options you drew from the repo and your recommendation first. Ask nothing the repo or an existing profile already settled, and never a second round. Skip this step when nothing is left to ask.
 
-- `push_allowlist`: always ask for a new profile, since no repo documents it. Offer the source and docs directories you found, as globs. Never offer dependency manifests, lockfiles, `*.config.*` files, CI workflows, `AGENTS.md`, `CLAUDE.md` or the profile: those are always held, whatever the allowlist says.
+- `push_allowlist`: always ask when the profile has none, new or existing, since no repo documents it. Ask too when a repair would remove a glob, with removing it as the recommendation. Offer the source and docs directories you found, as globs. Never offer dependency manifests, lockfiles, `*.config.*` files, CI workflows, `AGENTS.md`, `CLAUDE.md` or the profile: those are always held, whatever the allowlist says.
 - `commit.scopes`: ask unless a lint config gave them, offering the scopes in recent `git log` subjects.
 - `stack`: ask when the drafting left it open, recommending `none`.
 - Use any question left over for the field the docs left least certain, such as a missing check.
 
 ## 4. Show it and write it on approval
 
-Print the whole profile in a `yaml` code fence, with one line under it for each value you inferred rather than read, saying where it came from. For a repair, also say which lines change. Then ask with `AskUserQuestion`, `multiSelect: true`, whether to write it, with writing it as the recommendation and an option to stop instead.
+Print the whole profile in a `yaml` code fence, with one line under it for each value you inferred rather than read, saying where it came from. For a repair, also show every changed or removed line as it was and as it will be, so a dropped check or glob is never silent. Then ask with `AskUserQuestion`, `multiSelect: true`, whether to write it, with writing it as the recommendation and an option to stop instead.
 
 - **Approved:** write it to `.claude/uiid.yml` in this session's checkout with the Write tool, and tell the owner to commit it. Do not commit it yourself.
 - **Changes wanted:** make them and show it again.
