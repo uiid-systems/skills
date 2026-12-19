@@ -17,7 +17,7 @@ Move the `uiid` Claude Code plugin out of `uiid-systems/design-system` into a pu
 | `repo-foundation`      | Create and set up the repo; move the plugin into it; design-system installs it from there                                                 | —                                   |
 | `graph-linear-project` | Rename `graph-project` and remove every design-system assumption; prove it at work (the POC)                                              | `repo-foundation`                   |
 | `pr-review`            | Make `review-pr` and `triage-findings` portable: local review anywhere, one shared comment format, design-system's CI bot as one consumer | `repo-foundation`                   |
-| `build-linear-project` | Rename `build-project` and move repo-specific rules into a per-repo profile                                                               | `graph-linear-project`, `pr-review` |
+| `build-linear-project` | Build a project's ready tickets from the repo's own docs, scripts and CI. Now named `build-project`                                       | `graph-linear-project`, `pr-review` |
 
 Build order: `repo-foundation` → `graph-linear-project`, `pr-review` (parallel) → `build-linear-project`
 
@@ -26,6 +26,6 @@ Specs: `SPEC-repo-foundation.md`, `SPEC-graph-linear-project.md`, `SPEC-pr-revie
 ## Interfaces between modules
 
 - Plugin name `uiid` is fixed. Skill ids are `uiid:<skill>`; graph tools are `mcp__uiid__set_graph` and `mcp__uiid__set_status`.
-- `graph-linear-project` owns the pane and its tools. `build-linear-project` calls them and never draws on its own.
+- `graph-project` owns the pane and its tools. `build-project` calls them and never draws on its own.
 - `pr-review` owns the review comment format and its round marker. `triage-findings` and design-system's CI bot read that format; neither redefines it.
-- `build-linear-project` reads the per-repo profile defined in its own spec. Other skills may read the same profile for test commands (triage does), and `create-profile` writes and repairs it, but only `build-linear-project` defines its shape: a change to a field there is made in `create-profile` and the README too.
+- `build-project` (specified as `build-linear-project`) reads setup, checks and commit rules from the repo's own docs, scripts and CI. There is no per-repo profile.

@@ -1,5 +1,7 @@
 # Spec: graph-linear-project — V1
 
+> The skill is now named `uiid:graph-project`.
+
 ## Objective
 
 Rename `uiid:graph-project` to `uiid:graph-linear-project` and remove every design-system assumption, so it graphs any Linear project from any repo. This is the POC: the first skill proven at work.

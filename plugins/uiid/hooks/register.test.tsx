@@ -185,7 +185,7 @@ test("a change touches one ticket and keeps the rest", () => {
   ).toBe("merged");
 });
 
-test("a build-linear-project run opens the pane and other skills do not", async ($, on) => {
+test("a build-project run opens the pane and other skills do not", async ($, on) => {
   const opened: string[] = [];
   on("ui.open", (_, e) => {
     opened.push(e.id);
@@ -195,14 +195,14 @@ test("a build-linear-project run opens the pane and other skills do not", async 
   on("skill.prompt", (_, e) => ({ text: e.text }));
 
   await $.skill.prompt({
-    skill: "uiid:graph-linear-project",
+    skill: "uiid:graph-project",
     text: "Show it.",
     frontmatter: {},
   });
   expect(opened).toEqual([]);
 
   await $.skill.prompt({
-    skill: "uiid:build-linear-project",
+    skill: "uiid:build-project",
     text: "Build it.",
     frontmatter: {},
   });
@@ -247,7 +247,7 @@ test("the pane draws what set_graph sent, then follows set_status", async ($, on
   await $.session.start({ cwd: "/", surface: "terminal", isInteractive: true });
 
   await $.skill.prompt({
-    skill: "uiid:build-linear-project",
+    skill: "uiid:build-project",
     text: "Build it.",
     frontmatter: {},
   });
@@ -269,7 +269,7 @@ test("the pane draws what set_graph sent, then follows set_status", async ($, on
     expect(
       await empty.find({
         type: "Text",
-        text: /No project yet\. Run \/uiid:graph-linear-project\./,
+        text: /No project yet\. Run \/uiid:graph-project\./,
       }),
     ).not.toBe(undefined);
     await empty.unmount();
@@ -296,7 +296,7 @@ test("the pane draws what set_graph sent, then follows set_status", async ($, on
     tool_use_id: "call-3",
     ticket: "ENG-438",
     status: "needs you",
-    note: "two files outside the allowlist",
+    note: "no approval after three rounds",
   });
 
   const both = await Promise.all([
@@ -348,7 +348,7 @@ test("the pane draws what set_graph sent, then follows set_status", async ($, on
       undefined,
     );
     expect(
-      await ui.find({ type: "Text", text: /two files outside the allowlist/ }),
+      await ui.find({ type: "Text", text: /no approval after three rounds/ }),
     ).not.toBe(undefined);
     await ui.unmount();
   }
