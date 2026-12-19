@@ -160,6 +160,44 @@ export const withChange = (
   };
 };
 
+/** A section whose tickets are all merged, cut down to its heading. */
+export type Finished = { readonly heading: string; readonly count: number };
+
+/**
+ * Splits off the sections with nothing left to do, for a pane too short to
+ * draw them. Blockers folded away with them hold nothing back, so the tickets
+ * that stay no longer name them.
+ */
+export const fold = (
+  graph: Graph,
+): { readonly open: Graph; readonly finished: readonly Finished[] } => {
+  const isFinished = (section: Section): boolean =>
+    section.tickets.every((ticket) => ticket.status === "merged");
+  const done = graph.sections.filter(isFinished);
+  const folded = new Set(
+    done.flatMap((section) => section.tickets.map((ticket) => ticket.id)),
+  );
+
+  return {
+    open: {
+      ...graph,
+      sections: graph.sections
+        .filter((section) => !isFinished(section))
+        .map((section) => ({
+          ...section,
+          tickets: section.tickets.map((ticket) => ({
+            ...ticket,
+            waitsOn: ticket.waitsOn.filter((id) => !folded.has(id)),
+          })),
+        })),
+    },
+    finished: done.map(({ heading, tickets }) => ({
+      heading,
+      count: tickets.length,
+    })),
+  };
+};
+
 /** A run of the gutter, in the colour of the blocker whose rail it draws. */
 export type Mark = { readonly text: string; readonly status?: Status };
 
