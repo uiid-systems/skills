@@ -4,9 +4,9 @@ Claude Code plugins for working with Linear projects and pull requests. They sta
 
 ## Plugins
 
-| Plugin | What it does                                                                                                                                               |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `uiid` | Graphs a Linear project's tickets in dependency order, builds its ready tickets in parallel with one draft PR each, and reviews and triages pull requests. |
+| Plugin | What it does                                                                                                                                                                             |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uiid` | Graphs a Linear project's tickets in dependency order, builds the ready tickets of a project or one milestone in parallel with one draft PR each, and reviews and triages pull requests. |
 
 ## Install
 
