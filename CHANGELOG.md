@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.1](https://github.com/uiid-systems/skills/compare/v0.3.0...v0.3.1) (2026-12-19)
+
+
+### Features
+
+* **uiid:** build a single milestone of a Linear project ([b1cf56b](https://github.com/uiid-systems/skills/commit/b1cf56b0c34d99b6cafedeb3d0f4eacfe254c3a2))
+* **uiid:** build a single milestone of a Linear project ([f0c4a04](https://github.com/uiid-systems/skills/commit/f0c4a04c7e75057efb7fc300945d053ed09982bc))
+
+
+### Bug Fixes
+
+* **uiid:** confirm a milestone matched only by its order ([045b39b](https://github.com/uiid-systems/skills/commit/045b39b76604213351ba55c2f355a9cde6ce5bb6))
+* **uiid:** confirm a milestone matched only by its order ([9eeff94](https://github.com/uiid-systems/skills/commit/9eeff94be9869378a7f62f9e4482b6a853ba2425))
+
 ## [0.3.0](https://github.com/uiid-systems/skills/compare/v0.2.1...v0.3.0) (2026-11-25)
 
 
