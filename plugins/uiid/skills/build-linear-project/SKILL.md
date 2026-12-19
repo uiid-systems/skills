@@ -1,14 +1,14 @@
 ---
 name: build-linear-project
-description: Build a Linear project's ready tickets in parallel, one draft PR each, following the repo's profile.
-argument-hint: "[project or ticket ids]"
+description: Build the ready tickets of a Linear project, or of one milestone in it, in parallel, one draft PR each, following the repo's profile.
+argument-hint: "[project, project and milestone, or ticket ids]"
 ---
 
 # UIID build Linear project
 
 You are the orchestrator. You pick the tickets, start one build agent per ticket, run a review loop on each until its reviewers approve, and then push the approved commit and open a draft PR yourself. You write no product code. The owner hears from you at three points: before any agent starts (one set of questions per ticket that needs a decision, then which tickets you picked and why), each PR as it opens or ticket as it is held or stopped, and a closing summary that also carries every ticket that was stopped, held or left waiting.
 
-The argument is a Linear project (name or id, such as `P-ENG-4`) or a list of ticket ids. With no argument, ask which project.
+The argument is a Linear project (name or id, such as `P-ENG-4`), a project and one of its milestones (such as `P-ENG-4 M-2`), or a list of ticket ids. With no argument, ask which project. A milestone limits the run to its own tickets, as [One milestone](#one-milestone) says; every other step is the same.
 
 Everything about the repo itself (how to set it up, what to read, which checks to run, how to commit, what may be pushed without the owner, and how dependent tickets stack) comes from the repo's profile. This skill names none of it.
 
@@ -67,6 +67,23 @@ A ticket is ready when all of these hold:
 - No open PR or existing branch already carries it. After `git fetch origin`, check `gh pr list --state open --head <gitBranchName>`, `git ls-remote --heads origin <gitBranchName>` and `git branch -a -i --list '*<ticket-id>*'` (`gitBranchName` is lowercase, ticket ids are uppercase, and `--list` is case-sensitive without `-i`). `git worktree list` alone misses pushed branches and local branches with no worktree.
 
 A ticket that will need files outside the profile's `push_allowlist`, or a dependency change, is still built, but it will be held for the owner before anything is pushed. Say so in a line under the pick list.
+
+### One milestone
+
+A milestone is written `M-` and its number, such as `M-2`. Linear gives milestones no number, so read them with `list_milestones` and find it this way:
+
+- If the milestones' names carry their own numbers, such as `2. Checkout` or `Phase 2`, `M-2` is the one numbered 2.
+- If no name carries a number, `M-2` is the second milestone by ascending `sortOrder`.
+
+A milestone's name works too. Say which milestone you matched, by number and name, in the line above the pick list, so a wrong match shows before any work is done. If the argument matches none or more than one, or comes without a project and you cannot tell which project it belongs to, ask the owner which one is meant, listing the project's milestones with their numbers. Never fall back to the whole project.
+
+Still read the whole project, since blockers and gates cross milestones, but pick only tickets whose own milestone is the named one. The rest of the rules hold unchanged:
+
+- A ticket in the milestone whose unfinished blocker sits outside it is not ready. Never pull the blocker into the run: list the ticket under `Not this run` and name the blocker as the reason.
+- A ticket outside the milestone is never picked, asked about or stacked, even when this run frees it.
+- Naming a milestone does not open its gate. If a gate stands in front of it, nothing in it is ready until the owner says in this session that the gate has passed.
+
+The list still shows the whole project, with tickets outside the milestone under `Not this run` or their own gate. Cover those with one line for all of them, such as `12 tickets are outside M-2`, instead of a reason each. In the closing summary, say how many of the milestone's tickets are still open and which of those wait on a ticket outside it.
 
 ### Questions for the owner
 
