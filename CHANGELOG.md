@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.2](https://github.com/uiid-systems/skills/compare/v0.3.1...v0.3.2) (2026-12-19)
+
+
+### Features
+
+* **uiid:** add a skill that creates a repo profile ([d2c7f84](https://github.com/uiid-systems/skills/commit/d2c7f841b7120fdbf4c8794b8f5fb7b6f8aac0cd))
+* **uiid:** add a skill that creates a repo profile ([b1195cf](https://github.com/uiid-systems/skills/commit/b1195cfe9b6c8ef9516bc52e820e4a75660b9bb9))
+
+
+### Bug Fixes
+
+* **uiid:** close gaps in how create-profile repairs a profile ([b7c551c](https://github.com/uiid-systems/skills/commit/b7c551cb522bbd2bf5fc86d58d351d34184e4e04))
+
 ## [0.3.1](https://github.com/uiid-systems/skills/compare/v0.3.0...v0.3.1) (2026-12-19)
 
 
