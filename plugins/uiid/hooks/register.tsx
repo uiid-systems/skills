@@ -9,6 +9,7 @@ import {
   asText,
   asTicketId,
   EMPTY,
+  fold,
   layOut,
   toGraph,
   withChange,
@@ -17,6 +18,7 @@ import {
 const PANE = "project-graph";
 const PANE_TITLE = "Project graph";
 const TOGGLE = "uiid:toggle-graph";
+const BUILD = "uiid:build-project";
 const SET_GRAPH = "mcp__uiid__set_graph";
 const SET_STATUS = "mcp__uiid__set_status";
 // The last graph drawn, kept past the session so the pane can show it again.
@@ -29,6 +31,14 @@ const COLORS: { readonly [status in Status]: string } = {
   // No theme key is purple, so this one is a raw colour.
   merged: "#a78bfa",
 };
+
+const LEGEND: readonly (Status | "waiting")[] = [
+  "merged",
+  "in review",
+  "building",
+  "needs you",
+  "waiting",
+];
 
 const STATUS_WORDS = ["merged", "building", "in review", "needs you"];
 
@@ -142,21 +152,36 @@ export const register: Register = (on) => {
   // namespace. This answers it, so the pane toggles with no model turn.
   on("command.run", { command: TOGGLE }, async ($) => {
     const panes = await $.ui.panes();
-    if (panes.some((pane) => pane.id === PANE)) {
+    // A pane opened unasked on a narrow terminal is listed but not drawn, so
+    // the person sees none and means to open it.
+    if (panes.some((pane) => pane.id === PANE && pane.isPlaced)) {
       await $.ui.close({ id: PANE });
 
       return { text: "Project graph pane closed." };
     }
-    await $.ui.open({ id: PANE, title: PANE_TITLE });
+    const opened = await $.ui.open({ id: PANE, title: PANE_TITLE });
 
-    return { text: "Project graph pane opened." };
+    return {
+      text: opened.isPlaced
+        ? "Project graph pane opened."
+        : `Project graph pane is not showing: ${opened.reason}`,
+    };
   });
 
-  // A build run opens the pane as it starts, before the project is read. A
-  // failure here must never cost the skill its prompt.
+  // A build run opens the pane as it starts, before the project is read. Only
+  // an open from the typed command counts as the person's own, which is drawn
+  // at any width. A failure here must never cost the command its run.
+  on("command.run", { command: BUILD }, async ($, e, next) => {
+    void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
+
+    return next(e);
+  }).catch((_, e, next) => next(e));
+
+  // The same for a run Claude starts from a plain request. The engine counts
+  // this open as unasked and leaves it undrawn on a narrow terminal.
   on("skill.prompt", async ($, e, next) => {
     if (e.skill.split(":").pop() === "build-project") {
-      void $.ui.open({ id: PANE, title: PANE_TITLE });
+      void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
     }
 
     return next(e);
@@ -248,14 +273,37 @@ export const register: Register = (on) => {
       );
     }
 
+    // Above the prompt the pane is a wide box a few rows tall, so finished
+    // sections shrink to a line each, under the tickets still to do.
+    const isInline = e.props.placement === "inline";
+    const { open, finished } = isInline
+      ? fold(shown)
+      : { open: shown, finished: [] };
+    const legend = LEGEND.map((word) => (
+      <Text mono dimColor>
+        {word === "waiting" ? "○" : <Text color={COLORS[word]}>●</Text>} {word}
+      </Text>
+    ));
+
     return (
       <Box flexDirection="column">
-        <Text bold wrap="truncate-end">
-          {shown.title}
-        </Text>
-        {shown.updated !== "" && <Text dimColor>updated {shown.updated}</Text>}
+        {isInline ? (
+          <Text wrap="truncate-end">
+            <Text bold>{shown.title}</Text>
+            {shown.updated !== "" && (
+              <Text dimColor> updated {shown.updated}</Text>
+            )}
+          </Text>
+        ) : (
+          <Text bold wrap="truncate-end">
+            {shown.title}
+          </Text>
+        )}
+        {!isInline && shown.updated !== "" && (
+          <Text dimColor>updated {shown.updated}</Text>
+        )}
         <Text> </Text>
-        {layOut(shown, e.props.bodyColumns).map((row) => {
+        {layOut(open, e.props.bodyColumns).map((row) => {
           if (row.kind === "gap") {
             return (
               <Text mono wrap="truncate-end">
@@ -321,22 +369,21 @@ export const register: Register = (on) => {
             </Text>
           );
         })}
-        <Text> </Text>
-        <Text mono dimColor>
-          <Text color={COLORS.merged}>●</Text> merged
-        </Text>
-        <Text mono dimColor>
-          <Text color={COLORS["in review"]}>●</Text> in review
-        </Text>
-        <Text mono dimColor>
-          <Text color={COLORS.building}>●</Text> building
-        </Text>
-        <Text mono dimColor>
-          <Text color={COLORS["needs you"]}>●</Text> needs you
-        </Text>
-        <Text mono dimColor>
-          ○ waiting
-        </Text>
+        {open.sections.length > 0 && <Text> </Text>}
+        {finished.map(({ heading, count }) => (
+          <Text wrap="truncate-end">
+            {heading} <Text color={COLORS.merged}>●</Text>
+            <Text dimColor> {count} merged</Text>
+          </Text>
+        ))}
+        {finished.length > 0 && <Text> </Text>}
+        {isInline ? (
+          <Box flexDirection="row" flexWrap="wrap" columnGap={2}>
+            {legend}
+          </Box>
+        ) : (
+          legend
+        )}
       </Box>
     );
   });
