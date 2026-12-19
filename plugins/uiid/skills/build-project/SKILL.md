@@ -139,7 +139,18 @@ Stop a ticket's loop when it has gone three rounds without approval, when builde
 Check that `git -C <worktree> rev-parse HEAD` still equals the approving round's SHA and that the worktree is still clean; if either changed, run another round. Then ask the build agent for the PR title and body, and check them against these rules:
 
 - The title is a conventional commit in imperative mood; it becomes the changelog entry. Breaking changes carry `!`. Check its scope against step 0 on every PR, since CI may never check it. On a stacked PR, also check its type against the repo's PR title check, if it has one, since such a check often runs only on PRs into `<base>`.
-- The body is bullets: what changed, how it was verified with real numbers, what was deferred, any dependency, CI workflow or build config it changed, any command it declined, any criterion not met or blocked, and a checklist where each box can be confirmed from the diff or a command. Link the ticket (`Closes ENG-123`).
+- The body is bullets: what changed, how it was verified with real numbers, what was deferred, and a checklist where each box can be confirmed from the diff or a command. Link the ticket (`Closes ENG-123`).
+- Anything the owner must not miss goes in one callout at the very top of the body, above the bullets, one line each: every dependency, CI workflow or build config file the PR changes, every command the agent declined, and every criterion not met or blocked. Take the files from `git -C <worktree> diff --name-only <base>...<sha>`, with the base from step 3, and not from the agent's report. With nothing to call out, leave the callout out.
+
+  ```markdown
+  > [!IMPORTANT]
+  > **Check before merging**
+  >
+  > - **Dependency:** adds `date-fns` to `package.json`
+  > - **CI workflow:** changes `.github/workflows/ci.yml`
+  > - **Not finished:** "Works in Safari" was not checked, since no Safari is available here
+  ```
+
 - No AI attribution, no hard-wrapped prose, no `preview` label.
 
 Then, in this order:
