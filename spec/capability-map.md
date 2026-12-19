@@ -15,7 +15,7 @@ Move the `uiid` Claude Code plugin out of `uiid-systems/design-system` into a pu
 | Module id              | Responsibility                                                                                                                            | Depends on                          |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
 | `repo-foundation`      | Create and set up the repo; move the plugin into it; design-system installs it from there                                                 | —                                   |
-| `graph-linear-project` | Rename `graph-project` and remove every design-system assumption; prove it at work (the POC)                                              | `repo-foundation`                   |
+| `graph-linear-project` | Rename `graph-project` and remove every design-system assumption; prove it at work (the POC). Now named `graph-project`                   | `repo-foundation`                   |
 | `pr-review`            | Make `review-pr` and `triage-findings` portable: local review anywhere, one shared comment format, design-system's CI bot as one consumer | `repo-foundation`                   |
 | `build-linear-project` | Build a project's ready tickets from the repo's own docs, scripts and CI. Now named `build-project`                                       | `graph-linear-project`, `pr-review` |
 

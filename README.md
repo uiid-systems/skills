@@ -75,10 +75,9 @@ A draft still runs CI, and a build may change workflow files. Make sure your CI 
 ## Requirements
 
 - Claude Code
-- The [agent-skills](https://github.com/addyosmani/agent-skills) plugin, for the reviewer subagents
 - The Linear MCP connector and the `gh` CLI
 - Optional: the `gh stack` extension, which lets `uiid:build-project` build a ticket on top of one from the same run. Without it, that ticket waits until the first pull request merges.
 
 ## License
 
-MIT
+MIT. The reviewer files in `uiid:review-pr` are adapted from [agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani, also MIT.
