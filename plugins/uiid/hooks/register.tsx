@@ -159,16 +159,20 @@ export const register: Register = (on) => {
 
       return { text: "Project graph pane closed." };
     }
-    await $.ui.open({ id: PANE, title: PANE_TITLE });
+    const opened = await $.ui.open({ id: PANE, title: PANE_TITLE });
 
-    return { text: "Project graph pane opened." };
+    return {
+      text: opened.isPlaced
+        ? "Project graph pane opened."
+        : `Project graph pane is not showing: ${opened.reason}`,
+    };
   });
 
   // A build run opens the pane as it starts, before the project is read. Only
   // an open from the typed command counts as the person's own, which is drawn
   // at any width. A failure here must never cost the command its run.
   on("command.run", { command: BUILD }, async ($, e, next) => {
-    void $.ui.open({ id: PANE, title: PANE_TITLE });
+    void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
 
     return next(e);
   }).catch((_, e, next) => next(e));
@@ -177,7 +181,7 @@ export const register: Register = (on) => {
   // this open as unasked and leaves it undrawn on a narrow terminal.
   on("skill.prompt", async ($, e, next) => {
     if (e.skill.split(":").pop() === "build-project") {
-      void $.ui.open({ id: PANE, title: PANE_TITLE });
+      void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
     }
 
     return next(e);

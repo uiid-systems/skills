@@ -10,7 +10,7 @@ You show one view of a Linear project: which tickets block which, where the phas
 
 The argument is a Linear project (name or id, such as `P-ENG-4`). With no argument, ask which project.
 
-The view goes to one of two places. When the session has the project graph pane, it is a diagram in the pane, which stays beside the chat and follows the tickets as they change. Without the pane it is a markdown list in chat. The pane shows the whole project, finished tickets included, and the chat list shows only the open ones. Either way every ticket and pull request is one click away, and you never draw connectors yourself: the pane lays the diagram out from the tickets you send it. [The pane](#5-the-pane) says how to tell which you have.
+The view goes to one of two places. When the session has the project graph pane, it is a diagram in the pane, which stays beside the chat and follows the tickets as they change. Without the pane it is a markdown list in chat. The pane shows the whole project, finished tickets included, and the chat list shows only the open ones. Either way every open ticket and its pull request are one click away, and you never draw connectors yourself: the pane lays the diagram out from the tickets you send it. [The pane](#5-the-pane) says how to tell which you have.
 
 ## What goes in the list
 
@@ -116,7 +116,7 @@ With the pane nothing prints again: each change below goes to the pane instead, 
 
 Inside a `uiid:build-project` run, that skill's step 6 names the moments instead: when a pull request opens, and when a ticket is stopped. A ticket moving to In Progress as its build agent starts prints nothing.
 
-A ticket that moves to Done in this session, because its pull request merged, stays in the view as `merged`, with its row and its pull request link. In the chat list it comes off every other ticket's `waits on`, so a ticket it was the last blocker of moves to the heading it now belongs under, and a ticket that was already Done when the project was read is still left out, so the next fresh read drops the merged ones. In the pane it stays where it is and stays in `waitsOn`, like every other finished ticket.
+A ticket that moves to Done in this session, because its pull request merged, stays in the view as `merged`, with its row and its pull request link. In the chat list it comes off every other ticket's `waits on`, so a ticket it was the last blocker of moves to the heading it now belongs under, and a ticket that was already Done when the project was read is still left out, so the next fresh read drops the merged ones. In the pane it stays where it is and stays in `waitsOn`, like every other finished ticket, and folds with its section as [The pane](#5-the-pane) says.
 
 Nothing else prints it again. The session does not watch Linear, so a change made somewhere else shows up only the next time the skill is run.
 
@@ -141,3 +141,5 @@ If the tool answers that the pane is not showing, write the list in chat as well
 When a ticket changes at one of the moments in step 4, call `set_status` with the ticket's id and only what changed: its `status` (`waiting` takes the word away), its `pr`, or its `note`, plus a new `updated` time. A merge is one such call, with `status: "merged"`. Send the whole project again with `set_graph` only when a ticket moves to another heading or the project is read again.
 
 `/uiid:toggle-graph` shows the pane and hides it again, and a `uiid:build-project` run opens it as the run starts. The pane keeps the last project it was sent, so it shows that project again in a later session, under the time it was sent.
+
+On a narrow terminal the pane is a short box above the prompt instead of a panel beside the chat. There a section whose tickets are all merged folds to one line with its heading and a count, without ticket or pull request links. The panel shows them in full, so widening the terminal brings them back. Send the same sections either way.

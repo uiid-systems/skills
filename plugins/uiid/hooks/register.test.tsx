@@ -217,6 +217,25 @@ test("folding takes out finished sections and the blockers in them", () => {
     [],
     ["ENG-3"],
   ]);
+
+  const done = toGraph({
+    sections: [
+      { heading: "Phase 1", tickets: [{ id: "ENG-1", status: "merged" }] },
+      {
+        heading: "Phase 2",
+        tickets: ["ENG-2", "ENG-3", "ENG-4"].map((id) => ({
+          id,
+          status: "merged",
+        })),
+      },
+    ],
+  });
+  if (done === undefined) throw new Error("no graph");
+  expect(fold(done).open.sections).toEqual([]);
+  expect(fold(done).finished).toEqual([
+    { heading: "Phase 1", count: 1 },
+    { heading: "Phase 2", count: 3 },
+  ]);
 });
 
 test("only the box above the prompt folds finished sections", async ($, on) => {
@@ -240,6 +259,21 @@ test("only the box above the prompt folds finished sections", async ($, on) => {
     expect(await has(/ENG-1 merged/)).toBe(!isInline);
     expect(await has(/ENG-3 merged/)).toBe(true);
     expect(await has(/ENG-4 building/)).toBe(true);
+    expect(await has(/^Checkout rewrite updated Nov 23, 8:50 PM$/)).toBe(
+      isInline,
+    );
+    expect(await has(/^updated Nov 23, 8:50 PM$/)).toBe(!isInline);
+    for (const word of [
+      /^● merged$/,
+      /^● in review$/,
+      /^● building$/,
+      /^● needs you$/,
+      /^○ waiting$/,
+    ]) {
+      expect(await has(word)).toBe(true);
+    }
+    const legendRow = await ui.find({ type: "Box", text: /^● merged/ });
+    expect(legendRow !== undefined).toBe(isInline);
     await ui.unmount();
   }
 });
@@ -293,6 +327,34 @@ test("a typed build-project command opens the pane and still runs", async ($, on
     "ran uiid:build-project P-ENG-4 M-2",
   );
   expect(opened).toEqual(["project-graph"]);
+});
+
+test("a pane that fails to open does not cost the command its run", async ($, on) => {
+  on("ui.open", () => {
+    throw new Error("another plugin holds the pane");
+  });
+  on("command.run", (_, e) => ({ text: `ran ${e.command}` }));
+
+  const { text } = await $.command.run({
+    command: "uiid:build-project",
+    args: "",
+    origin: { kind: "composer" },
+    presentation: { isFullscreen: true, columns: 120 },
+  });
+  expect(text).toBe("ran uiid:build-project");
+});
+
+test("the toggle says why a pane cannot be shown", async ($, on) => {
+  on("ui.panes", () => ({ value: [] }));
+  on("ui.open", () => ({ value: { isPlaced: false, reason: "no-surface" } }));
+
+  const { text } = await $.command.run({
+    command: "uiid:toggle-graph",
+    args: "",
+    origin: { kind: "composer" },
+    presentation: { isFullscreen: true, columns: 120 },
+  });
+  expect(text).toBe("Project graph pane is not showing: no-surface");
 });
 
 test("the toggle shows a pane that is open but not drawn", async ($, on) => {
