@@ -57,6 +57,17 @@ claude plugin update uiid@uiid-skills
 
 Run `/reload-plugins` in any open session. Releases and their changelogs are on the [releases page](https://github.com/uiid-systems/skills/releases).
 
+## Build one milestone
+
+`uiid:build-linear-project` takes a whole project, or one milestone of it:
+
+```
+/uiid:build-linear-project P-ENG-4
+/uiid:build-linear-project P-ENG-4 M-2
+```
+
+`M-2` is the milestone whose name is numbered 2, such as `2. Checkout`, or the second in the project when no name has a number. The skill asks before it builds in that second case.
+
 ## Repo profile
 
 `uiid:build-linear-project` reads everything about the repo it builds in from a profile at `.claude/uiid.yml`, committed with the repo. `uiid:triage-findings` also reads its `checks` for the tests to run when one exists. The skill reads the profile from the checkout it runs in, never from a build agent's worktree.

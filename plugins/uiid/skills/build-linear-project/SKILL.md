@@ -70,20 +70,20 @@ A ticket that will need files outside the profile's `push_allowlist`, or a depen
 
 ### One milestone
 
-A milestone is written `M-` and its number, such as `M-2`. Linear gives milestones no number, so read them with `list_milestones` and find it this way:
+A milestone is written after its project as `M-` and its number, such as `P-ENG-4 M-2`. With no project in front of it, `M-2` is a ticket id if the workspace has a team with the key `M`; otherwise ask which project is meant before matching. Linear gives milestones no number, so read them with `list_milestones` and find it this way:
 
-- If the milestones' names carry their own numbers, such as `2. Checkout` or `Phase 2`, `M-2` is the one numbered 2.
-- If no name carries a number, `M-2` is the second milestone by ascending `sortOrder`.
+- If the milestones' names carry their place in the project, such as `2. Checkout` or `Phase 2`, `M-2` is the one numbered 2. A version, quarter or date in a name, such as `Launch v2`, is not its place.
+- If no name carries its place, `M-2` is the second milestone by ascending `sortOrder`. The owner may not know that order, so confirm the milestone with `AskUserQuestion`, `multiSelect: true`, before starting any agent.
 
-A milestone's name works too. Say which milestone you matched, by number and name, in the line above the pick list, so a wrong match shows before any work is done. If the argument matches none or more than one, or comes without a project and you cannot tell which project it belongs to, ask the owner which one is meant, listing the project's milestones with their numbers. Never fall back to the whole project.
+A milestone's name works too. Say which milestone you matched, by number and name, in the line above the pick list. If the argument matches none or more than one, or only some names carry their place and none of them is the number asked for, ask the owner which one is meant, listing the project's milestones with their numbers. Never fall back to the whole project.
 
-Still read the whole project, since blockers and gates cross milestones, but pick only tickets whose own milestone is the named one. The rest of the rules hold unchanged:
+Still read the whole project, calling `get_issue` with relations on every open ticket in it and not only the milestone's, since blockers and gates cross milestones, but pick only tickets whose own milestone is the named one. The rest of the rules hold unchanged:
 
-- A ticket in the milestone whose unfinished blocker sits outside it is not ready. Never pull the blocker into the run: list the ticket under `Not this run` and name the blocker as the reason.
+- A ticket in the milestone whose unfinished blocker sits outside it is not ready. Never pull the blocker into the run: list the ticket under `Not this run`, or under its gate's heading if it has one, and name the blocker as the reason.
 - A ticket outside the milestone is never picked, asked about or stacked, even when this run frees it.
 - Naming a milestone does not open its gate. If a gate stands in front of it, nothing in it is ready until the owner says in this session that the gate has passed.
 
-The list still shows the whole project, with tickets outside the milestone under `Not this run` or their own gate. Cover those with one line for all of them, such as `12 tickets are outside M-2`, instead of a reason each. In the closing summary, say how many of the milestone's tickets are still open and which of those wait on a ticket outside it.
+The list still shows the whole project, with tickets outside the milestone under `Not this run` or their own gate. Cover those with one line for all of them, such as `12 tickets are outside M-2`, instead of a reason each.
 
 ### Questions for the owner
 
@@ -180,6 +180,6 @@ Then, in this order:
 
 ## 6. Tell the owner
 
-As each PR opens, give the owner one line: the ticket, the PR link, the number of review rounds and anything deferred. Under it print the `uiid:graph-linear-project` list again with a new updated time, and do the same when a ticket is held or stopped. Those are the only moments the list prints again before the closing summary: a ticket moving to In Progress as its agent starts prints nothing. When all tickets are finished, stopped or held, close with a short table of ticket, PR, rounds and open points, where a failing check on a draft PR (`gh pr checks <number>`) is an open point. Include every stopped or held ticket with its reason, and every waiting ticket whose blocker never reached In Review. Under the table show the `uiid:graph-linear-project` list again as the project now stands, with each ticket's status and pull request, so the owner sees what the run moved and what still waits. Then offer to open the PRs in the browser and to post each PR's last `review.md` to it, as `uiid:review-pr` posts a local review.
+As each PR opens, give the owner one line: the ticket, the PR link, the number of review rounds and anything deferred. Under it print the `uiid:graph-linear-project` list again with a new updated time, and do the same when a ticket is held or stopped. Those are the only moments the list prints again before the closing summary: a ticket moving to In Progress as its agent starts prints nothing. When all tickets are finished, stopped or held, close with a short table of ticket, PR, rounds and open points, where a failing check on a draft PR (`gh pr checks <number>`) is an open point. Include every stopped or held ticket with its reason, and every waiting ticket whose blocker never reached In Review. For a run on one milestone, also say how many of its tickets are Done, in review, held or stopped, and not started, and which wait on a ticket outside it. Under the table show the `uiid:graph-linear-project` list again as the project now stands, with each ticket's status and pull request, so the owner sees what the run moved and what still waits. Then offer to open the PRs in the browser and to post each PR's last `review.md` to it, as `uiid:review-pr` posts a local review.
 
 Leave the worktrees in place. The owner may want to keep working in them, and removing one is not yours to decide.
