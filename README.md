@@ -72,7 +72,15 @@ Run `/reload-plugins` in any open session. Releases and their changelogs are on 
 
 `uiid:build-linear-project` reads everything about the repo it builds in from a profile at `.claude/uiid.yml`, committed with the repo. `uiid:triage-findings` also reads its `checks` for the tests to run when one exists. The skill reads the profile from the checkout it runs in, never from a build agent's worktree.
 
-In a repo with no profile, the first run drafts one from `AGENTS.md`, `CLAUDE.md` and the repo's scripts, asks one round of questions for what they leave out (always the push allowlist, and the commit scopes unless a lint config names them), shows the draft and writes it only once you approve. No ticket is built before then. Commit the file it writes; a repo with a profile is never asked again.
+Create one with:
+
+```
+/uiid:create-profile
+```
+
+It drafts the profile from `AGENTS.md`, `CLAUDE.md`, the repo's scripts and its CI, asks one round of questions for what they leave out (always the push allowlist, and the commit scopes unless a lint config names them), shows the draft and writes it only once you approve. Commit the file it writes. Run it again in a repo that has a profile to check it and repair missing or malformed fields and references to scripts, files and paths that no longer exist.
+
+In a repo with no profile, `uiid:build-linear-project` runs the same skill first, and builds no ticket before you approve.
 
 ```yaml
 # .claude/uiid.yml
