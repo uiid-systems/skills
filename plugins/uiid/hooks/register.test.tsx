@@ -195,7 +195,7 @@ test("a build-project run opens the pane and other skills do not", async ($, on)
   on("skill.prompt", (_, e) => ({ text: e.text }));
 
   await $.skill.prompt({
-    skill: "uiid:graph-linear-project",
+    skill: "uiid:graph-project",
     text: "Show it.",
     frontmatter: {},
   });
@@ -269,7 +269,7 @@ test("the pane draws what set_graph sent, then follows set_status", async ($, on
     expect(
       await empty.find({
         type: "Text",
-        text: /No project yet\. Run \/uiid:graph-linear-project\./,
+        text: /No project yet\. Run \/uiid:graph-project\./,
       }),
     ).not.toBe(undefined);
     await empty.unmount();

@@ -69,7 +69,7 @@ export const register: Register = (on) => {
     await $.tool.register({
       name: "set_graph",
       description:
-        "Draws a Linear project's tickets as a dependency diagram in the project graph pane, replacing the one shown. Give the sections top to bottom and the tickets in each in the order to draw them, every ticket after the tickets it waits on. The pane draws the connectors, links and colours itself. Follow the uiid:graph-linear-project skill for what goes in.",
+        "Draws a Linear project's tickets as a dependency diagram in the project graph pane, replacing the one shown. Give the sections top to bottom and the tickets in each in the order to draw them, every ticket after the tickets it waits on. The pane draws the connectors, links and colours itself. Follow the uiid:graph-project skill for what goes in.",
       inputSchema: {
         type: "object",
         properties: {
@@ -243,7 +243,7 @@ export const register: Register = (on) => {
     if (shown.sections.length === 0) {
       return (
         <Box flexDirection="column">
-          <Text dimColor>No project yet. Run /uiid:graph-linear-project.</Text>
+          <Text dimColor>No project yet. Run /uiid:graph-project.</Text>
         </Box>
       );
     }

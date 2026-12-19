@@ -1,10 +1,10 @@
 ---
-name: graph-linear-project
+name: graph-project
 description: Show a Linear project's tickets in dependency order, as a diagram of the whole project in a pane or a list of its open tickets in chat.
 argument-hint: "[project]"
 ---
 
-# UIID graph Linear project
+# UIID graph project
 
 You show one view of a Linear project: which tickets block which, where the phase gates sit, what state each ticket is in, and where its pull request is. The owner reads it to see at a glance why a ticket is or is not being worked.
 
