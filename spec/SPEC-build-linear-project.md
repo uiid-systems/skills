@@ -43,7 +43,7 @@ Design-system gets its profile in the same PR that removes the old assumptions, 
 
 ### One milestone
 
-A milestone, written `M-2`, is a scope on the same run, not a skill of its own: it narrows which tickets are picked and changes nothing about building, reviewing or pushing. The whole project is still read, because blockers and gates cross milestones. A blocker outside the milestone is reported, never pulled in, and naming a milestone does not open its gate. Linear has no milestone numbers, so `M-2` is the milestone whose name is numbered 2, or the second in project order when no name has a number.
+A milestone, written `M-2`, is a scope on the same run, not a skill of its own: it narrows which tickets are picked and changes nothing about building, reviewing or pushing. The whole project is still read, because blockers and gates cross milestones. A blocker outside the milestone is reported, never pulled in, and naming a milestone does not open its gate. Linear has no milestone numbers, so `M-2` is the milestone whose name is numbered 2, or the second in project order when no name has a number, which the owner confirms before anything starts.
 
 ## Commands
 
