@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/uiid-systems/skills/compare/v0.3.2...v0.4.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **uiid:** review and build without the agent-skills plugin ([#21](https://github.com/uiid-systems/skills/issues/21))
+* **uiid:** uiid:build-linear-project is now uiid:build-project, uiid:create-profile is removed, and .claude/uiid.yml is no longer read.
+
+### Features
+
+* **uiid:** rename the Linear project skills to build-project and graph-project and drop the repo profile ([#20](https://github.com/uiid-systems/skills/issues/20)) ([9ed348a](https://github.com/uiid-systems/skills/commit/9ed348a527be714f7943348fbccc6d89853adc78))
+* **uiid:** review and build without the agent-skills plugin ([#21](https://github.com/uiid-systems/skills/issues/21)) ([d1ff9b3](https://github.com/uiid-systems/skills/commit/d1ff9b341e197bff91a484c8e8342eb4e483d802))
+
 ## [0.3.2](https://github.com/uiid-systems/skills/compare/v0.3.1...v0.3.2) (2026-12-19)
 
 
