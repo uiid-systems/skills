@@ -1,6 +1,6 @@
 {
   "name": "uiid",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Graph and build a Linear project's tickets, and review and triage pull requests, in any repo.",
   "types": "./types/index.d.ts"
 }

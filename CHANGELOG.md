@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1](https://github.com/uiid-systems/skills/compare/v0.4.0...v0.4.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **uiid:** open the project graph on narrow terminals ([36a65c8](https://github.com/uiid-systems/skills/commit/36a65c8320e11368b3e78f41df23536f5231705f))
+* **uiid:** open the project graph on narrow terminals ([874b293](https://github.com/uiid-systems/skills/commit/874b293674f14fad22c4677a1e3cfad1d25c71a6))
+* **uiid:** report a pane that cannot be shown and cover the narrow layout ([2d0de5f](https://github.com/uiid-systems/skills/commit/2d0de5fc3e12a02b955e5301be3c04b29154ab4f))
+
 ## [0.4.0](https://github.com/uiid-systems/skills/compare/v0.3.2...v0.4.0) (2026-12-19)
 
 
