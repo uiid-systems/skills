@@ -28,4 +28,4 @@ Specs: `SPEC-repo-foundation.md`, `SPEC-graph-linear-project.md`, `SPEC-pr-revie
 - Plugin name `uiid` is fixed. Skill ids are `uiid:<skill>`; graph tools are `mcp__uiid__set_graph` and `mcp__uiid__set_status`.
 - `graph-linear-project` owns the pane and its tools. `build-linear-project` calls them and never draws on its own.
 - `pr-review` owns the review comment format and its round marker. `triage-findings` and design-system's CI bot read that format; neither redefines it.
-- `build-linear-project` reads the per-repo profile defined in its own spec. Other skills may read the same profile for test commands (triage does), and `create-profile` writes and repairs it, but only `build-linear-project` defines its shape: a change to a field there is made in `create-profile` and the README too.
+- `build-project` (specified as `build-linear-project`) reads setup, checks and commit rules from the repo's own docs, scripts and CI. There is no per-repo profile.

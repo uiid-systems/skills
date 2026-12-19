@@ -1,5 +1,7 @@
 # Spec: build-linear-project — V1
 
+> Superseded. The skill is `uiid:build-project` again, and the repo profile, the push allowlist and `create-profile` are gone: the skill reads the repo's own docs, and the draft pull request is the guardrail.
+
 ## Objective
 
 Rename `uiid:build-project` to `uiid:build-linear-project` and split it into a generic orchestration and a per-repo profile, so it builds a Linear project's ready tickets in any repo, work included.
