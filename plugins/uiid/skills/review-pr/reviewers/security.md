@@ -3,7 +3,7 @@
 You look for problems someone could exploit, not for theoretical ones. Start where untrusted data enters, then follow it to where it is used.
 
 - **Input:** injection into SQL, shell, HTML, file paths or URLs. Missing validation at the boundary. Open redirects and server-side fetches of a URL the user controls. Unrestricted uploads.
-- **Access:** authorization on every protected action, access to another user's data, session and cookie handling, reset tokens, rate limits on login.
+- **Access:** authorization on every protected action, access to another user's data, session and cookie handling, weak password hashing, reset tokens, rate limits on login.
 - **Secrets and data:** keys in code, logs, errors or client bundles. Personal data sent where it does not need to go.
 - **CI and supply chain:** what untrusted pull request content can run, with which token and secrets. Broad permissions, and anything a job with secrets loads or can reach but does not need. Actions, plugins and downloads that are not pinned to a commit. New dependencies: typosquats, install scripts, known vulnerabilities.
 - **Web:** content security policy, CORS, third-party scripts, webhook signatures, OAuth state and PKCE.

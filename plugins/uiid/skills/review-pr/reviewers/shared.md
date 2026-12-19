@@ -34,3 +34,5 @@ List findings from most to least severe. For each one give:
 - the smallest fix
 
 No praise, no summary of the change and no list of what you checked. If you found nothing, say "No findings."
+
+If your prompt asks for something else, such as command results or a ruling on a disputed finding, add it after the findings.
