@@ -18,7 +18,9 @@ import {
 const PANE = "project-graph";
 const PANE_TITLE = "Project graph";
 const TOGGLE = "uiid:toggle-graph";
-const BUILD = "uiid:build-project";
+// The skills that build many tickets, so their runs open the pane.
+const BUILD_PROJECT = "uiid:build-project";
+const BUILD_MILESTONE = "uiid:build-milestone";
 const SET_GRAPH = "mcp__uiid__set_graph";
 const SET_STATUS = "mcp__uiid__set_status";
 // The last graph drawn, kept past the session so the pane can show it again.
@@ -171,7 +173,14 @@ export const register: Register = (on) => {
   // A build run opens the pane as it starts, before the project is read. Only
   // an open from the typed command counts as the person's own, which is drawn
   // at any width. A failure here must never cost the command its run.
-  on("command.run", { command: BUILD }, async ($, e, next) => {
+  // One hook per command, so `claude plugin validate` can name them.
+  on("command.run", { command: BUILD_PROJECT }, async ($, e, next) => {
+    void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
+
+    return next(e);
+  }).catch((_, e, next) => next(e));
+
+  on("command.run", { command: BUILD_MILESTONE }, async ($, e, next) => {
     void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
 
     return next(e);
@@ -180,7 +189,8 @@ export const register: Register = (on) => {
   // The same for a run Claude starts from a plain request. The engine counts
   // this open as unasked and leaves it undrawn on a narrow terminal.
   on("skill.prompt", async ($, e, next) => {
-    if (e.skill.split(":").pop() === "build-project") {
+    const command = `uiid:${e.skill.split(":").pop()}`;
+    if (command === BUILD_PROJECT || command === BUILD_MILESTONE) {
       void $.ui.open({ id: PANE, title: PANE_TITLE }).catch(() => undefined);
     }
 
