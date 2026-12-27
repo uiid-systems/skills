@@ -10,9 +10,9 @@ You take one Linear ticket to a reviewed draft pull request. You write no produc
 
 The argument is a ticket id, such as `ENG-123`. With no argument, ask which ticket. For a milestone use `uiid:build-milestone`, and for a whole project `uiid:build-project`.
 
-Given several ticket ids, coordinate them as [`uiid:build-project`](../build-project/SKILL.md) does, with the named tickets as the only ones it may pick.
+Given several ticket ids, follow [`uiid:build-project`](../build-project/SKILL.md) from its step 1, with the named tickets as the only ones it may pick. If they belong to more than one project, read and show each of those projects; a ticket with no project is checked by itself and named in a line under the list.
 
-`uiid:build-project` and `uiid:build-milestone` run steps 0 to 5 below for each ticket they pick. Text marked **On its own** is for a run of this skill by itself; in their runs, their own instructions take its place.
+`uiid:build-project` and `uiid:build-milestone` run steps 0 to 5 below for each ticket they pick. Text marked **On its own** is for a run on one ticket that the owner started with this skill; in any run on several tickets, the instructions in `uiid:build-project` take its place.
 
 Everything about the repo itself (how to set it up, what to read, which checks to run and how to commit) comes from the repo's own docs, scripts and CI. This skill names none of it.
 
@@ -39,7 +39,7 @@ Read these from this session's own checkout before anything else. Ask the owner 
 
 ## 1. Check the ticket is ready
 
-Call `get_issue` with `includeRelations: true`, and read its project and milestones with `get_project` when it has a project.
+Call `get_issue` with `includeRelations: true`, and when it has a project, read that project and its milestones with `get_project` and list its issues, so you know its gates and which neighbouring tickets own what.
 
 A ticket is ready when all of these hold:
 
@@ -80,7 +80,7 @@ When the build agent starts, move the ticket to In Progress with `save_issue`. Y
 
 While agents run, do not ask the owner anything. Wait for the completion notices.
 
-If the agent reports that the ticket cannot be built as written, stop the ticket as step 4 says.
+If the agent reports that the ticket cannot be built as written, or that it gave up after repeated failures, do not review the build: stop the ticket as step 4 says.
 
 ## 3. Review the build locally
 
@@ -91,7 +91,7 @@ Review it by the local mode of `uiid:review-pr`, which picks the reviewers, veri
 These hold on top of that skill's rules:
 
 - Give the reviewers the worktree path as well. Do not give them the build agent's summary or your own opinion, so the review is not anchored.
-- Tell each one to read but never edit. Only the code reviewer reruns the ticket's verification commands, within the command rules in `builder.md`; the specialists do not run build, typecheck or test commands, since parallel runs in one worktree overwrite each other's build output.
+- Tell each one to read but never edit. Only the code reviewer reruns the ticket's verification commands: give it the absolute path of `builder.md` with the instruction to keep to its Commands section, and the names of any checks the build agent saw fail before it changed anything, to confirm against the base's code rather than take on trust; the specialists do not run build, typecheck or test commands, since parallel runs in one worktree overwrite each other's build output.
 
 A round approves when the review's verdict line is **Approve** or **Comment**, since a Suggestion or Nit alone does not hold a ticket back. **Request changes** sends it round again.
 
@@ -103,7 +103,7 @@ On **Request changes**, send the open findings to the original build agent with 
 
 Repeat until a round approves. Suggestions and nits left open when it does are carried into the PR body as deferred.
 
-Stop the ticket when it has gone three rounds without approval, when builder and reviewer disagree on the same point twice, or when a finding needs a decision the ticket does not make. Do not ask the owner then; record why it stopped for the summary. A stopped ticket stays In Progress, and nothing of it is pushed.
+Stop the ticket when step 2 says so, when it has gone three rounds without approval, when builder and reviewer disagree on the same point twice, or when a finding needs a decision the ticket does not make. Do not ask the owner then; record why it stopped for the summary. A stopped ticket stays In Progress, and nothing of it is pushed.
 
 ## 5. Push and open the draft PR
 

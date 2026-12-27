@@ -78,10 +78,10 @@ Every ticket has one of five statuses. Use these dots and words and no others:
 | 🟣  | `merged`    | Done. In the chat list, only if it became Done in this session       |
 | 🟡  | `building`  | In Progress                                                          |
 | 🟢  | `in review` | In Review                                                            |
-| 🔴  | `needs you` | A build run in this session stopped it                               |
+| 🔴  | `needs you` | A build skill in this session stopped it                             |
 | ⚪  | no word     | Anything else: it is waiting on a blocker, a gate or to be picked up |
 
-`building`, `in review` and the last come straight from the ticket's Linear status, so a ticket's status changes only when Linear's does. `needs you` and `merged` are the exceptions. For `needs you`, Linear still says In Progress, and only the run knows the ticket cannot go on without the owner. For `merged`, Linear says Done: the pane shows every such ticket, and the chat list shows only the ones that became Done in this session, after the view first showed them.
+`building`, `in review` and the last come straight from the ticket's Linear status, so a ticket's status changes only when Linear's does. `needs you` and `merged` are the exceptions. For `needs you`, Linear still says In Progress, and only this session knows the ticket cannot go on without the owner. For `merged`, Linear says Done: the pane shows every such ticket, and the chat list shows only the ones that became Done in this session, after the view first showed them.
 
 ## 3. Show it
 

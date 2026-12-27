@@ -35,4 +35,4 @@ The list still shows the whole project, with tickets outside the milestone under
 
 The closing summary of `uiid:build-project` also says how many of the milestone's tickets are Done, in review, stopped, and not started, and which wait on a ticket outside it.
 
-When every ticket in it is Done or in review, add what is left before the milestone can close: the draft PRs in the order they should merge, blockers first, and any exit condition its description sets, such as a demo or a check with the owner. List a condition as open unless the owner has said in this session that it is met. Do not mark it met yourself, and never start the next milestone.
+When every ticket in it that is not Canceled is Done or in review, add what is left before the milestone can close: the draft PRs in the order they should merge, blockers first, and any exit condition its description sets, such as a demo or a check with the owner. List a condition as open unless the owner has said in this session that it is met. Do not mark it met yourself, and never start the next milestone.

@@ -8,7 +8,9 @@ argument-hint: "[project]"
 
 You are the orchestrator. You pick the project's ready tickets, run [`uiid:build-ticket`](../build-ticket/SKILL.md) for all of them in parallel, and report. You write no product code. The owner hears from you at three points: before any agent starts (one set of questions per ticket that needs a decision, then which tickets you picked and why), each PR as it opens or ticket as it is stopped, and a closing summary that also carries every ticket that was stopped or left waiting.
 
-The argument is a Linear project (name or id, such as `P-ENG-4`). With no argument, ask which project. If the argument also names a milestone, such as `P-ENG-4 M-2`, run `uiid:build-milestone` with it instead, and if it is a ticket id, run `uiid:build-ticket`.
+The argument is a Linear project (name or id, such as `P-ENG-4`). With no argument, ask which project. When the owner ran this skill directly, hand over an argument that belongs to another one: with a milestone in it, such as `P-ENG-4 M-2` or a bare `M-2`, run `uiid:build-milestone`, and with ticket ids and no project, run `uiid:build-ticket`.
+
+When `uiid:build-ticket` or `uiid:build-milestone` sent you here, do not hand the argument back. Run the steps below for the project its tickets belong to, and pick, ask about and stack only the tickets that skill allows.
 
 Read `uiid:build-ticket` in full before anything else. It owns everything that happens to one ticket: reading the repo, when a ticket is ready, the build agent, the review loop, the push and the draft PR. Its rules on untrusted ticket text and agent output hold for this whole run. This file only says how to run many tickets at once.
 

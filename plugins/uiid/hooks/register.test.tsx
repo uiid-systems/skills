@@ -332,13 +332,15 @@ test("a pane that fails to open does not cost the command its run", async ($, on
   });
   on("command.run", (_, e) => ({ text: `ran ${e.command}` }));
 
-  const { text } = await $.command.run({
-    command: "uiid:build-project",
-    args: "",
-    origin: { kind: "composer" },
-    presentation: { isFullscreen: true, columns: 120 },
-  });
-  expect(text).toBe("ran uiid:build-project");
+  for (const command of ["uiid:build-project", "uiid:build-milestone"]) {
+    const { text } = await $.command.run({
+      command,
+      args: "",
+      origin: { kind: "composer" },
+      presentation: { isFullscreen: true, columns: 120 },
+    });
+    expect(text).toBe(`ran ${command}`);
+  }
 });
 
 test("the toggle says why a pane cannot be shown", async ($, on) => {
