@@ -1,6 +1,6 @@
 # Spec: build-linear-project — V1
 
-> Superseded. The skill is `uiid:build-project` again, and the repo profile, the push allowlist and `create-profile` are gone: the skill reads the repo's own docs, and the draft pull request is the guardrail.
+> Superseded. The skill is `uiid:build-project` again, and the repo profile, the push allowlist and `create-profile` are gone: the skill reads the repo's own docs, and the draft pull request is the guardrail. A milestone and a ticket are now skills of their own: `uiid:build-ticket` owns the path from one ticket to its draft pull request, `uiid:build-project` picks and coordinates many, and `uiid:build-milestone` narrows that to one milestone.
 
 ## Objective
 

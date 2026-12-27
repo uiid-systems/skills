@@ -278,7 +278,7 @@ test("only the box above the prompt folds finished sections", async ($, on) => {
   }
 });
 
-test("a build-project run opens the pane and other skills do not", async ($, on) => {
+test("a project or milestone run opens the pane and other skills do not", async ($, on) => {
   const opened: string[] = [];
   on("ui.open", (_, e) => {
     opened.push(e.id);
@@ -287,22 +287,18 @@ test("a build-project run opens the pane and other skills do not", async ($, on)
   });
   on("skill.prompt", (_, e) => ({ text: e.text }));
 
-  await $.skill.prompt({
-    skill: "uiid:graph-project",
-    text: "Show it.",
-    frontmatter: {},
-  });
+  for (const skill of ["uiid:graph-project", "uiid:build-ticket"]) {
+    await $.skill.prompt({ skill, text: "Run it.", frontmatter: {} });
+  }
   expect(opened).toEqual([]);
 
-  await $.skill.prompt({
-    skill: "uiid:build-project",
-    text: "Build it.",
-    frontmatter: {},
-  });
-  expect(opened).toEqual(["project-graph"]);
+  for (const skill of ["uiid:build-project", "uiid:build-milestone"]) {
+    await $.skill.prompt({ skill, text: "Build it.", frontmatter: {} });
+  }
+  expect(opened).toEqual(["project-graph", "project-graph"]);
 });
 
-test("a typed build-project command opens the pane and still runs", async ($, on) => {
+test("a typed project or milestone build opens the pane and still runs", async ($, on) => {
   const opened: string[] = [];
   on("ui.open", (_, e) => {
     opened.push(e.id);
@@ -323,10 +319,11 @@ test("a typed build-project command opens the pane and still runs", async ($, on
   );
   expect(opened).toEqual([]);
 
-  expect((await type("uiid:build-project")).text).toBe(
-    "ran uiid:build-project P-ENG-4 M-2",
-  );
-  expect(opened).toEqual(["project-graph"]);
+  for (const command of ["uiid:build-project", "uiid:build-milestone"]) {
+    opened.length = 0;
+    expect((await type(command)).text).toBe(`ran ${command} P-ENG-4 M-2`);
+    expect(opened).toEqual(["project-graph"]);
+  }
 });
 
 test("a pane that fails to open does not cost the command its run", async ($, on) => {
@@ -335,13 +332,15 @@ test("a pane that fails to open does not cost the command its run", async ($, on
   });
   on("command.run", (_, e) => ({ text: `ran ${e.command}` }));
 
-  const { text } = await $.command.run({
-    command: "uiid:build-project",
-    args: "",
-    origin: { kind: "composer" },
-    presentation: { isFullscreen: true, columns: 120 },
-  });
-  expect(text).toBe("ran uiid:build-project");
+  for (const command of ["uiid:build-project", "uiid:build-milestone"]) {
+    const { text } = await $.command.run({
+      command,
+      args: "",
+      origin: { kind: "composer" },
+      presentation: { isFullscreen: true, columns: 120 },
+    });
+    expect(text).toBe(`ran ${command}`);
+  }
 });
 
 test("the toggle says why a pane cannot be shown", async ($, on) => {
